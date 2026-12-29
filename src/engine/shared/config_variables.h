@@ -13,7 +13,6 @@
 
 // client
 MACRO_CONFIG_INT(ClAutoUnfreeze, cl_auto_unfreeze, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Predict and fire a returning laser that unfreezes the active tee")
-MACRO_CONFIG_INT(ClAutoUnfreezeDelay, cl_auto_unfreeze_delay, 2, 1, 16, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Fire the auto unfreeze laser when the predicted freeze starts within this many ticks (1 = latest moment)")
 MACRO_CONFIG_INT(ClAutoUnfreezeIndicator, cl_auto_unfreeze_indicator, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Show the Auto Unfreeze on/off indicator")
 MACRO_CONFIG_INT(ClAutoHookFly, cl_auto_hook_fly, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Dummy hooks and hammers the active tee once per approach to hookfly")
 MACRO_CONFIG_INT(ClAutoPseudoFly, cl_auto_pseudo_fly, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Active tee hooks the dummy automatically, dummy hammers when active tee is above")

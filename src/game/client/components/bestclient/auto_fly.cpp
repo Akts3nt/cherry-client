@@ -280,7 +280,7 @@ bool CAutoFly::OnDummyInput(CNetObj_PlayerInput &Input, int Slot)
 			if(WantPseudoHammer)
 				m_aLastPseudoHitTick[Slot] = Tick;
 		}
-		else if(Fire & INPUT_STATE_MASK)
+		else if(Fire & 1)
 			Fire = (Fire + 1) & INPUT_STATE_MASK;
 	}
 

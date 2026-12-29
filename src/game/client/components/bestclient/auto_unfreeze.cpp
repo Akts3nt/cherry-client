@@ -29,6 +29,9 @@ static constexpr int AUTO_UNFREEZE_MAX_LATE_TICKS = 4;
 static constexpr int AUTO_UNFREEZE_AIM_SCALE = 100000;
 // Take out the laser when the predicted freeze starts within this many ticks.
 static constexpr int AUTO_UNFREEZE_DRAW_TICKS = 10;
+// Fire this many ticks before the latest safe moment. This covers late input
+// and gives the angle search more ticks to find a safe laser path.
+static constexpr int AUTO_UNFREEZE_DELAY_TICKS = 4;
 
 namespace
 {
@@ -398,7 +401,7 @@ void CAutoUnfreeze::OnSnapInput(CNetObj_PlayerInput &Input, int Slot)
 	// Fire only when the freeze starts soon. The input can be applied up to
 	// MaxLate ticks late, so the window includes MaxLate extra ticks; the shot
 	// must still be fired before the freeze starts in the worst case.
-	const int DelayTicks = std::clamp(g_Config.m_ClAutoUnfreezeDelay, 1, 16);
+	const int DelayTicks = AUTO_UNFREEZE_DELAY_TICKS;
 	if(FreezeTick <= MaxLate || FreezeTick > DelayTicks + MaxLate)
 		return;
 
