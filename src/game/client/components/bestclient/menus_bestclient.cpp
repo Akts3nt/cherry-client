@@ -4155,7 +4155,7 @@ void CMenus::RenderSettingsBestClientGameplay(CUIRect MainView)
 #else
 	const float AutoUpdateHeight = 0.0f;
 #endif
-	const float GameplayQoLBlockHeight = LineSize + MarginSmall + 10.0f * LineSize + AutoUpdateHeight;
+	const float GameplayQoLBlockHeight = LineSize + MarginSmall + 13.0f * LineSize + AutoUpdateHeight;
 	CUIRect GameplayQoLBlock;
 	RightColumn.HSplitTop(GameplayQoLBlockHeight, &GameplayQoLBlock, &RightColumn);
 
@@ -4263,6 +4263,12 @@ void CMenus::RenderSettingsBestClientGameplay(CUIRect MainView)
 		GameplayQoLBlock.HSplitTop(LineSize, &AutoPseudoFlyRow, &GameplayQoLBlock);
 		if(DoButton_CheckBox(&g_Config.m_ClAutoPseudoFly, BcLocalize("Auto Pseudo Fly"), g_Config.m_ClAutoPseudoFly, &AutoPseudoFlyRow))
 			g_Config.m_ClAutoPseudoFly ^= 1;
+	}
+	{
+		CUIRect AutoPseudoFlyHitDelayRow;
+		GameplayQoLBlock.HSplitTop(LineSize, &AutoPseudoFlyHitDelayRow, &GameplayQoLBlock);
+		BestClientSettingsSearch::DrawItemHighlight(&g_Config.m_ClAutoPseudoFlyHitDelay, &AutoPseudoFlyHitDelayRow);
+		Ui()->DoScrollbarOption(&g_Config.m_ClAutoPseudoFlyHitDelay, &g_Config.m_ClAutoPseudoFlyHitDelay, &AutoPseudoFlyHitDelayRow, BcLocalize("Auto Pseudo Fly hit interval"), 0, 1000, &CUi::ms_LinearScrollbarScale, 0, "ms");
 	}
 	{
 		CUIRect AutoAledRow;

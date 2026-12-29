@@ -28,7 +28,7 @@ static constexpr int AUTO_UNFREEZE_MAX_BOUNCES = 6;
 static constexpr int AUTO_UNFREEZE_MAX_LATE_TICKS = 4;
 static constexpr int AUTO_UNFREEZE_AIM_SCALE = 100000;
 // Take out the laser when the predicted freeze starts within this many ticks.
-static constexpr int AUTO_UNFREEZE_DRAW_TICKS = 30;
+static constexpr int AUTO_UNFREEZE_DRAW_TICKS = 10;
 
 namespace
 {

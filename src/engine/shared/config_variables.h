@@ -17,6 +17,7 @@ MACRO_CONFIG_INT(ClAutoUnfreezeDelay, cl_auto_unfreeze_delay, 2, 1, 16, CFGFLAG_
 MACRO_CONFIG_INT(ClAutoUnfreezeIndicator, cl_auto_unfreeze_indicator, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Show the Auto Unfreeze on/off indicator")
 MACRO_CONFIG_INT(ClAutoHookFly, cl_auto_hook_fly, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Dummy hooks and hammers the active tee once per approach to hookfly")
 MACRO_CONFIG_INT(ClAutoPseudoFly, cl_auto_pseudo_fly, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Active tee hooks the dummy automatically, dummy hammers when active tee is above")
+MACRO_CONFIG_INT(ClAutoPseudoFlyHitDelay, cl_auto_pseudo_fly_hit_delay, 320, 0, 1000, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Minimum interval between Auto Pseudo Fly hammer hits in milliseconds (0 = default)")
 MACRO_CONFIG_INT(ClAutoAled, cl_auto_aled, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Active tee automatically pulls a frozen teammate off freeze with a calculated angle and hammers it")
 MACRO_CONFIG_INT(ClPredict, cl_predict, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Predict client movements")
 MACRO_CONFIG_INT(ClPredictDummy, cl_predict_dummy, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Predict dummy movements")

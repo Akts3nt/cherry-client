@@ -33,6 +33,7 @@ void CAutoFly::OnReset()
 		m_aLastTick[i] = -1;
 		m_abHookFlyHit[i] = false;
 		m_abHookFlyInZone[i] = false;
+		m_aLastPseudoHitTick[i] = -1000;
 		m_aActiveLastTick[i] = -1;
 		m_aSavedActiveHook[i] = 0;
 		m_abActiveHookOverridden[i] = false;
@@ -261,8 +262,12 @@ bool CAutoFly::OnDummyInput(CNetObj_PlayerInput &Input, int Slot)
 	if(!HookFlyInZone)
 		m_abHookFlyHit[Slot] = false;
 
-	// Pseudo Fly hammers while the active tee is above the dummy.
-	const bool WantPseudoHammer = HasHammer && PseudoFly && ActiveAbove && InHammerHit;
+	// Pseudo Fly hammers while the active tee is above the dummy. The hit
+	// interval limits how often the dummy presses fire.
+	const int HitDelayMs = g_Config.m_ClAutoPseudoFlyHitDelay;
+	const int HitDelayTicks = HitDelayMs > 0 ? std::max(1, HitDelayMs * SERVER_TICK_SPEED / 1000) : 0;
+	const bool PseudoReady = HitDelayTicks <= 0 || Tick - m_aLastPseudoHitTick[Slot] >= HitDelayTicks;
+	const bool WantPseudoHammer = HasHammer && PseudoFly && ActiveAbove && InHammerHit && PseudoReady;
 	const bool WantHammer = WantHookFlyHammer || WantPseudoHammer;
 	const bool NeedHammer = HasHammer && ((HookFly && DummyHigher && HookAttached) || (PseudoFly && ActiveAbove));
 
@@ -270,7 +275,11 @@ bool CAutoFly::OnDummyInput(CNetObj_PlayerInput &Input, int Slot)
 	{
 		int &Fire = m_aFire[Slot];
 		if(WantHammer)
+		{
 			Fire = (Fire + 1) & INPUT_STATE_MASK;
+			if(WantPseudoHammer)
+				m_aLastPseudoHitTick[Slot] = Tick;
+		}
 		else if(Fire & INPUT_STATE_MASK)
 			Fire = (Fire + 1) & INPUT_STATE_MASK;
 	}

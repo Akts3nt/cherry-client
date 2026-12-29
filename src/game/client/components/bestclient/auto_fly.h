@@ -29,6 +29,7 @@ private:
 	int m_aLastTick[NUM_DUMMIES] = {-1, -1};
 	bool m_abHookFlyHit[NUM_DUMMIES] = {};
 	bool m_abHookFlyInZone[NUM_DUMMIES] = {};
+	int m_aLastPseudoHitTick[NUM_DUMMIES] = {-1000, -1000};
 	int m_aActiveLastTick[NUM_DUMMIES] = {-1, -1};
 	int m_aSavedActiveHook[NUM_DUMMIES] = {};
 	bool m_abActiveHookOverridden[NUM_DUMMIES] = {};
